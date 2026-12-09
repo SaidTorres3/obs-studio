@@ -26,6 +26,7 @@
 #include <utility/BasicOutputHandler.hpp>
 #include <utility/OBSCanvas.hpp>
 #include <utility/PreviewProgramSizeObserver.hpp>
+#include <utility/SilenceMonitor.hpp>
 #include <utility/VCamConfig.hpp>
 #include <utility/platform.hpp>
 #include <utility/undo_stack.hpp>
@@ -998,6 +999,7 @@ public:
 	 */
 private:
 	QPointer<QTimer> diskFullTimer;
+	QPointer<SilenceMonitor> silenceMonitor;
 	bool recordingStopping = false;
 	bool recordingStarted = false;
 	bool isRecordingPausable = false;
@@ -1005,6 +1007,7 @@ private:
 
 	void AutoRemux(QString input, bool no_show = false);
 	void UpdateIsRecordingPausable();
+	void UpdateSilenceMonitor();
 
 	bool LowDiskSpace();
 	void DiskSpaceMessage();
@@ -1017,6 +1020,9 @@ private slots:
 
 	/* Record pause (pause/unpause) slot */
 	void RecordPauseToggled();
+
+public:
+	SilenceMonitor *GetSilenceMonitor() const { return silenceMonitor; }
 
 public slots:
 	void StartRecording();

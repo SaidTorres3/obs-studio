@@ -147,6 +147,7 @@ void OBSBasic::ReplayBufferStart()
 	OnEvent(OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTED);
 
 	OnActivate();
+	UpdateSilenceMonitor();
 
 	blog(LOG_INFO, REPLAY_BUFFER_START);
 }
@@ -227,6 +228,7 @@ void OBSBasic::ReplayBufferStop(int code)
 	OnEvent(OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPED);
 
 	OnDeactivate();
+	UpdateSilenceMonitor();
 }
 
 bool OBSBasic::ReplayBufferActive()

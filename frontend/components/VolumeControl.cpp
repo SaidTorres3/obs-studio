@@ -413,6 +413,10 @@ void VolumeControl::showVolumeControlMenu(QPoint pos)
 	}
 
 	QAction *unhideAllAction = new QAction(QTStr("UnhideAll"), popup);
+	QAction *silenceWarningAction = new QAction(QTStr("Basic.AudioMixer.SilenceWarning"), popup);
+	silenceWarningAction->setCheckable(true);
+	silenceWarningAction->setChecked(SilenceMonitor::IsEnabledFor(source));
+
 	QAction *mixerRenameAction = new QAction(QTStr("Rename"), popup);
 
 	QAction *copyFiltersAction = new QAction(QTStr("Copy.Filters"), popup);
@@ -443,6 +447,12 @@ void VolumeControl::showVolumeControlMenu(QPoint pos)
 		pinAction, &QAction::triggered, this, [this, isPinned]() { setPinnedInMixer(!isPinned); },
 		Qt::DirectConnection);
 	connect(lockAction, &QAction::toggled, this, &VolumeControl::setLocked);
+	connect(silenceWarningAction, &QAction::toggled, this, [source](bool checked) {
+		SilenceMonitor::SetEnabledFor(source, checked);
+		if (SilenceMonitor *monitor = OBSBasic::Get()->GetSilenceMonitor()) {
+			monitor->Refresh();
+		}
+	});
 
 	connect(copyFiltersAction, &QAction::triggered, main, &OBSBasic::actionCopyFilters);
 	connect(pasteFiltersAction, &QAction::triggered, main, &OBSBasic::actionPasteFilters);
@@ -471,6 +481,7 @@ void VolumeControl::showVolumeControlMenu(QPoint pos)
 	popup->addAction(pinAction);
 	popup->addAction(hideAction);
 	popup->addAction(lockAction);
+	popup->addAction(silenceWarningAction);
 
 	popup->addSeparator();
 	popup->addAction(copyFiltersAction);
