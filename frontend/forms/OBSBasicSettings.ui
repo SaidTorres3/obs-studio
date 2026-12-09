@@ -424,6 +424,35 @@
                      </property>
                     </widget>
                    </item>
+                   <item row="7" column="0">
+                    <widget class="QLabel" name="silenceWarningSecondsLabel">
+                     <property name="text">
+                      <string>Basic.Settings.General.SilenceWarningSeconds</string>
+                     </property>
+                     <property name="buddy">
+                      <cstring>silenceWarningSeconds</cstring>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="7" column="1">
+                    <widget class="OBS::SpinBox" name="silenceWarningSeconds">
+                     <property name="toolTip">
+                      <string>Basic.Settings.General.SilenceWarningSeconds.ToolTip</string>
+                     </property>
+                     <property name="suffix">
+                      <string> s</string>
+                     </property>
+                     <property name="minimum">
+                      <number>1</number>
+                     </property>
+                     <property name="maximum">
+                      <number>3600</number>
+                     </property>
+                     <property name="value">
+                      <number>30</number>
+                     </property>
+                    </widget>
+                   </item>
                   </layout>
                  </widget>
                 </item>
@@ -8837,6 +8866,7 @@
   <tabstop>keepRecordStreamStops</tabstop>
   <tabstop>replayWhileStreaming</tabstop>
   <tabstop>keepReplayStreamStops</tabstop>
+  <tabstop>silenceWarningSeconds</tabstop>
   <tabstop>snappingEnabled</tabstop>
   <tabstop>snapDistance</tabstop>
   <tabstop>screenSnapping</tabstop>

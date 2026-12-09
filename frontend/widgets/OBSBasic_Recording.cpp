@@ -176,6 +176,7 @@ void OBSBasic::RecordingStart()
 	}
 
 	OnActivate();
+	UpdateSilenceMonitor();
 
 	blog(LOG_INFO, RECORDING_START);
 }
@@ -244,6 +245,23 @@ void OBSBasic::RecordingStop(int code, QString last_error)
 	AutoRemux(outputHandler->lastRecordingPath.c_str());
 
 	OnDeactivate();
+	UpdateSilenceMonitor();
+}
+
+void OBSBasic::UpdateSilenceMonitor()
+{
+	if (!silenceMonitor) {
+		return;
+	}
+
+	bool recording = outputHandler && outputHandler->RecordingActive();
+	bool replay = outputHandler && outputHandler->ReplayBufferActive();
+
+	if (recording || replay) {
+		silenceMonitor->Start();
+	} else {
+		silenceMonitor->Stop();
+	}
 }
 
 void OBSBasic::RecordingFileChanged(QString lastRecordingPath)
