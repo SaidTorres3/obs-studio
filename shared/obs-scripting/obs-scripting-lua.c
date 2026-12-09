@@ -72,7 +72,7 @@ static void add_hook_functions(lua_State *script);
 static int obs_lua_remove_tick_callback(lua_State *script);
 static int obs_lua_remove_main_render_callback(lua_State *script);
 
-#ifdef ENABLE_UI
+#ifdef ENABLE_FRONTEND
 void add_lua_frontend_funcs(lua_State *script);
 #endif
 
@@ -112,7 +112,7 @@ static bool load_lua_script(struct obs_lua_script *data)
 
 	add_lua_source_functions(script);
 	add_hook_functions(script);
-#ifdef ENABLE_UI
+#ifdef ENABLE_FRONTEND
 	add_lua_frontend_funcs(script);
 #endif
 
@@ -885,6 +885,46 @@ static int calldata_sceneitem(lua_State *script)
 
 	obs_sceneitem_t *sceneitem = calldata_ptr(cd, str);
 	if (ls_push_libobs_obj(obs_sceneitem_t, sceneitem, false))
+		++ret;
+
+fail:
+	return ret;
+}
+
+static int calldata_scene(lua_State *script)
+{
+	calldata_t *cd;
+	const char *str;
+	int ret = 0;
+
+	if (!ls_get_libobs_obj(calldata_t, 1, &cd))
+		goto fail;
+	str = lua_tostring(script, 2);
+	if (!str)
+		goto fail;
+
+	obs_scene_t *scene = calldata_ptr(cd, str);
+	if (ls_push_libobs_obj(obs_scene_t, scene, false))
+		++ret;
+
+fail:
+	return ret;
+}
+
+static int calldata_hotkey(lua_State *script)
+{
+	calldata_t *cd;
+	const char *str;
+	int ret = 0;
+
+	if (!ls_get_libobs_obj(calldata_t, 1, &cd))
+		goto fail;
+	str = lua_tostring(script, 2);
+	if (!str)
+		goto fail;
+
+	obs_hotkey_t *hotkey = calldata_ptr(cd, str);
+	if (ls_push_libobs_obj(obs_hotkey_t, hotkey, false))
 		++ret;
 
 fail:
